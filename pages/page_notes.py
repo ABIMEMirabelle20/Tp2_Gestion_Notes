@@ -40,40 +40,29 @@ class PageNotes:
     def moyenne(self):
         return self.driver.find_element(*self.MOYENNE).text
 
-       # ------------------------------------------------------------------
-    # Méthodes complétées (exercice 2)
+    # ------------------------------------------------------------------
+    # À COMPLÉTER (exercice 2)
     # ------------------------------------------------------------------
     def mention(self):
         """Renvoie le texte de la mention affichée."""
-        return self.driver.find_element(*self.MENTION).text
+        raise NotImplementedError("À compléter")
 
     def decision(self):
         """Renvoie le texte de la décision (« UE validée » ou « UE non validée »)."""
-        return self.driver.find_element(*self.DECISION).text
+        raise NotImplementedError("À compléter")
 
     def message_erreur(self):
         """Renvoie le message d'erreur affiché sous le formulaire de saisie."""
-        return self.driver.find_element(*self.MESSAGE).text
+        raise NotImplementedError("À compléter")
 
     def lignes(self):
         """Renvoie la liste des EC du tableau, sous forme de dictionnaires
         {"nom": ..., "coef": ..., "note": ...} (textes affichés)."""
-        resultat = []
-        for ligne in self.driver.find_elements(*self.LIGNES):
-            resultat.append({
-                "nom": ligne.find_element(By.CSS_SELECTOR, "td.nom").text,
-                "coef": ligne.find_element(By.CSS_SELECTOR, "td.coef").text,
-                "note": ligne.find_element(By.CSS_SELECTOR, "td.note").text,
-            })
-        return resultat
+        raise NotImplementedError("À compléter")
 
     def supprimer_ec(self, nom):
         """Clique sur le bouton « Supprimer » de la ligne de l'EC `nom`."""
-        for ligne in self.driver.find_elements(*self.LIGNES):
-            if ligne.find_element(By.CSS_SELECTOR, "td.nom").text == nom:
-                ligne.find_element(By.CSS_SELECTOR, "button.supprimer").click()
-                return
-        raise AssertionError(f"Aucune ligne pour l'EC « {nom} » dans le tableau")
+        raise NotImplementedError("À compléter")
 
     def se_deconnecter(self):
         """Clique sur « Se déconnecter »."""
