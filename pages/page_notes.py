@@ -1,6 +1,6 @@
 """Page objet : la page de saisie des notes de GestNotes Web.
 
-Certaines méthodes sont à compléter (voir le sujet du TP, exercice 2).
+
 """
 from selenium.webdriver.common.by import By
 
